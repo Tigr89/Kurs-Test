@@ -3,23 +3,29 @@ using UnityEngine.UIElements;
 
 public class Fiende : MonoBehaviour
 {
-    private int points;
+    public float moveSpeed = 2f;
+    public int life = 1;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        points = 0;
+
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        transform.position += Vector3.down * Time.deltaTime * moveSpeed;
     }
 
-    public void SetPoints(int p)
+    private void OnCollisionEnter2D(Collision2D other)
     {
-        points += p;
-        point_Script.instance.SetPoints(1);
+        if (other.gameObject.tag == "Bullet")
+        {
+           life -= 1;
+           if(life <= 0)
+           {
+               Destroy(this.gameObject);
+           }
+        }
     }
-
 }

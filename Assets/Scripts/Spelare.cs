@@ -3,9 +3,11 @@ using UnityEngine;
 public class Spelare : MonoBehaviour
 {
     public float moveSpeed = 5f;
-    
-    //Denna ska du spawna in i världen på studiemål 2:
+
+    //Denna ska du spawna in i vï¿½rlden pï¿½ studiemï¿½l 2:
     public GameObject thingToSpawn;
+    public float life = 3;
+    
 
     void Start()
     {
@@ -16,37 +18,46 @@ public class Spelare : MonoBehaviour
     {
         if (Input.GetKey(KeyCode.W))
         {
-            
+            transform.position += Vector3.up * moveSpeed * Time.deltaTime;
         }
         
         if (Input.GetKey(KeyCode.A))
         {
-
+            transform.position += Vector3.left * moveSpeed * Time.deltaTime;
         }
         
         if (Input.GetKey(KeyCode.S))
         {
-
+            transform.position += Vector3.down * moveSpeed * Time.deltaTime;
         }
         
         if (Input.GetKey(KeyCode.D))
         {
-
+            transform.position += Vector3.right * moveSpeed * Time.deltaTime;
         }
+
+        
         
         if (Input.GetKeyDown(KeyCode.Space))
         {
             if (!GameObject.Find("Canvas(Clone)"))
             {
-                //Instansiera thingToSpawn på din egen position och rotation. 
+                Instantiate(thingToSpawn, transform.position, transform.rotation);
             }
         }
     }
-    private void OnTriggerEnter2D(Collider2D other)
+    private void OnCollisionEnter2D(Collision2D other)
     {
-        if(other.tag == "Fiende")
+        if(other.gameObject.tag == "Fiende")
         {
-            //Kalla på fiendens funktion "SetPoints(poäng)"
+            life -= 1;
+            Debug.Log("Life: " + life);
+            
+            if(life <= 0)
+            {
+                Debug.Log("Game Over!");
+                Destroy(this);
+            }
         }
     }
 }
