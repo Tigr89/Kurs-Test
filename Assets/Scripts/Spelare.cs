@@ -1,10 +1,13 @@
+
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Spelare : MonoBehaviour
+
 {
     public float moveSpeed = 5f;
     
-    //Denna ska du spawna in i världen på studiemål 2:
+    //Denna ska du spawna in i vï¿½rlden pï¿½ studiemï¿½l 2:
     public GameObject thingToSpawn;
 
     void Start()
@@ -16,29 +19,30 @@ public class Spelare : MonoBehaviour
     {
         if (Input.GetKey(KeyCode.W))
         {
-            
+            transform.Translate (Vector3.up * moveSpeed * Time.deltaTime);
         }
         
         if (Input.GetKey(KeyCode.A))
         {
-
+            transform.Translate(Vector3.left * moveSpeed * Time.deltaTime);
         }
         
         if (Input.GetKey(KeyCode.S))
         {
-
+            transform.Translate(Vector3.down * moveSpeed * Time.deltaTime);
         }
         
         if (Input.GetKey(KeyCode.D))
         {
-
+            transform.Translate(Vector3.right * moveSpeed * Time.deltaTime);
         }
         
         if (Input.GetKeyDown(KeyCode.Space))
         {
             if (!GameObject.Find("Canvas(Clone)"))
             {
-                //Instansiera thingToSpawn på din egen position och rotation. 
+                Instantiate(thingToSpawn, this.transform.position, this.transform.rotation);
+                //Instansiera thingToSpawn pï¿½ din egen position och rotation.
             }
         }
     }
@@ -46,7 +50,7 @@ public class Spelare : MonoBehaviour
     {
         if(other.tag == "Fiende")
         {
-            //Kalla på fiendens funktion "SetPoints(poäng)"
+            //Kalla pï¿½ fiendens funktion "SetPoints(poï¿½ng)"
         }
     }
 }
