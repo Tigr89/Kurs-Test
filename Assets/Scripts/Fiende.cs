@@ -4,6 +4,7 @@ using UnityEngine.UIElements;
 public class Fiende : MonoBehaviour
 {
     private int points;
+    public int enemyHealth;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -18,8 +19,8 @@ public class Fiende : MonoBehaviour
 
     public void SetPoints(int p)
     {
-        points += p;
-        point_Script.instance.SetPoints(1);
+        //points += p;
+        point_Script.instance.SetPoints(p);
     }
 
 }
