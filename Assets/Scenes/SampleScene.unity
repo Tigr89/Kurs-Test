@@ -270,7 +270,7 @@ GameObject:
   - component: {fileID: 305925931}
   m_Layer: 0
   m_Name: Fiende
-  m_TagString: Untagged
+  m_TagString: Fiende
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -894,7 +894,7 @@ GameObject:
   - component: {fileID: 1306892709}
   m_Layer: 0
   m_Name: Spelare
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
