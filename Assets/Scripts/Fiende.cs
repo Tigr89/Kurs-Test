@@ -3,11 +3,13 @@ using UnityEngine.UIElements;
 
 public class Fiende : MonoBehaviour
 {
-    private int points;
+    public int enemyHP;
+    public int points;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        points = 0;
+        
     }
 
     // Update is called once per frame
@@ -16,10 +18,18 @@ public class Fiende : MonoBehaviour
         
     }
 
-    public void SetPoints(int p)
+    public void SetPoints(int points = 0)
     {
-        points += p;
+        points += 1;
         point_Script.instance.SetPoints(1);
+    }
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.tag == "Player")
+        {
+            Debug.Log("HIT");
+            point_Script.instance.SetPoints(1);
+        }
     }
 
 }
